@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sound Wave &amp; Synthesizer Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Prompt:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="lab-container">
+    <header class="lab-header">
+      <h1>🎹 SOUND WAVE &amp; SYNTHESIZER LAB</h1>
+      <p>ห้องทดลองคลื่นเสียงและดนตรีแบบ Real-time ผ่าน Web Audio API</p>
+    </header>
+
+    <!-- แผงควบคุมด้านบน -->
+    <section class="control-panel">
+      <!-- เลือกรูปคลื่นเสียง -->
+      <div class="control-group">
+        <span class="control-label">WAVEFORM (รูปคลื่นเสียง)</span>
+        <div class="wave-buttons" role="group" aria-label="Waveform Selector">
+          <button class="wave-btn active" data-wave="sine">Sine</button>
+          <button class="wave-btn" data-wave="square">Square</button>
+          <button class="wave-btn" data-wave="triangle">Triangle</button>
+          <button class="wave-btn" data-wave="sawtooth">Sawtooth</button>
+        </div>
+      </div>
+
+      <!-- จอแสดงตัวโน้ตและความถี่ -->
+      <div class="monitor-group">
+        <div class="monitor-box">
+          <span class="monitor-title">NOTE</span>
+          <span class="monitor-value" id="current-note">--</span>
+        </div>
+        <div class="monitor-box">
+          <span class="monitor-title">FREQUENCY</span>
+          <span class="monitor-value accent-cyan" id="current-freq">0.00 Hz</span>
+        </div>
+      </div>
+
+      <!-- ระดับเสียงและเพลงตัวอย่าง -->
+      <div class="control-group volume-demo-group">
+        <div class="volume-control">
+          <label for="volume-slider" class="control-label">
+            VOLUME: <span id="volume-value">50%</span>
+          </label>
+          <input type="range" id="volume-slider" min="0" max="100" value="50" />
+        </div>
+        <div class="demo-buttons">
+          <button class="demo-btn" id="demo-scale">▶ ไล่สเกล C Major</button>
+          <button class="demo-btn" id="demo-twinkle">▶ Twinkle Star</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- หน้าจอแสดงกราฟคลื่นเสียง Real-time -->
+    <section class="oscilloscope-wrapper">
+      <div class="oscilloscope-badge">OSCILLOSCOPE • LIVE SIGNAL</div>
+      <canvas id="oscilloscope" width="900" height="240"></canvas>
+    </section>
+
+    <!-- คีย์บอร์ดเปียโน 1 Octave (C4 - C5) -->
+    <section class="piano-section">
+      <div class="piano-hint">กดลิ่มเปียโนด้านล่าง หรือกดปุ่มบนแป้นพิมพ์คอมพิวเตอร์ตามตัวอักษรกำกับ</div>
+      <div class="piano-keys">
+        <!-- คีย์ขาว (White Keys) -->
+        <button class="piano-key white" data-note="C4" data-freq="261.63" data-key="a">
+          <span class="note-name">C4</span>
+          <span class="key-bind">A</span>
+        </button>
+        <button class="piano-key white" data-note="D4" data-freq="293.66" data-key="s">
+          <span class="note-name">D4</span>
+          <span class="key-bind">S</span>
+        </button>
+        <button class="piano-key white" data-note="E4" data-freq="329.63" data-key="d">
+          <span class="note-name">E4</span>
+          <span class="key-bind">D</span>
+        </button>
+        <button class="piano-key white" data-note="F4" data-freq="349.23" data-key="f">
+          <span class="note-name">F4</span>
+          <span class="key-bind">F</span>
+        </button>
+        <button class="piano-key white" data-note="G4" data-freq="392.00" data-key="g">
+          <span class="note-name">G4</span>
+          <span class="key-bind">G</span>
+        </button>
+        <button class="piano-key white" data-note="A4" data-freq="440.00" data-key="h">
+          <span class="note-name">A4</span>
+          <span class="key-bind">H</span>
+        </button>
+        <button class="piano-key white" data-note="B4" data-freq="493.88" data-key="j">
+          <span class="note-name">B4</span>
+          <span class="key-bind">J</span>
+        </button>
+        <button class="piano-key white" data-note="C5" data-freq="523.25" data-key="k">
+          <span class="note-name">C5</span>
+          <span class="key-bind">K</span>
+        </button>
+
+        <!-- คีย์ดำ (Black Keys) -->
+        <button class="piano-key black" style="left: 9%;" data-note="C#4" data-freq="277.18" data-key="w">
+          <span class="note-name">C#</span>
+          <span class="key-bind">W</span>
+        </button>
+        <button class="piano-key black" style="left: 21.5%;" data-note="D#4" data-freq="311.13" data-key="e">
+          <span class="note-name">D#</span>
+          <span class="key-bind">E</span>
+        </button>
+        <button class="piano-key black" style="left: 46.5%;" data-note="F#4" data-freq="369.99" data-key="t">
+          <span class="note-name">F#</span>
+          <span class="key-bind">T</span>
+        </button>
+        <button class="piano-key black" style="left: 59%;" data-note="G#4" data-freq="415.30" data-key="y">
+          <span class="note-name">G#</span>
+          <span class="key-bind">Y</span>
+        </button>
+        <button class="piano-key black" style="left: 71.5%;" data-note="A#4" data-freq="466.16" data-key="u">
+          <span class="note-name">A#</span>
+          <span class="key-bind">U</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

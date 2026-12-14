@@ -1,0 +1,314 @@
+:root {
+  --bg-body: #090d16;
+  --bg-panel: #131a2b;
+  --bg-screen: #060911;
+  --border-color: #26324d;
+  --accent-cyan: #00f5d4;
+  --accent-purple: #8b5cf6;
+  --accent-amber: #f59e0b;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Prompt', sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.lab-container {
+  width: 100%;
+  max-width: 960px;
+  background-color: var(--bg-panel);
+  border: 2px solid var(--border-color);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+/* Header */
+.lab-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.lab-header h1 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.55rem;
+  letter-spacing: 1px;
+  color: var(--accent-cyan);
+  margin-bottom: 6px;
+}
+
+.lab-header p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+/* Control Panel */
+.control-panel {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1.1fr;
+  gap: 16px;
+  background-color: var(--bg-screen);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.control-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+.wave-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.wave-btn {
+  padding: 8px 10px;
+  background-color: var(--bg-panel);
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.wave-btn:hover {
+  border-color: var(--accent-purple);
+  color: var(--text-main);
+}
+
+.wave-btn.active {
+  background-color: var(--accent-purple);
+  border-color: var(--accent-purple);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.45);
+}
+
+/* Monitor Display */
+.monitor-group {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 10px;
+}
+
+.monitor-box {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.monitor-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.monitor-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent-amber);
+}
+
+.accent-cyan {
+  color: var(--accent-cyan);
+}
+
+/* Volume & Demo */
+.volume-control {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#volume-slider {
+  width: 100%;
+  accent-color: var(--accent-cyan);
+  cursor: pointer;
+}
+
+.demo-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.demo-btn {
+  flex: 1;
+  padding: 7px 8px;
+  background-color: rgba(0, 245, 212, 0.1);
+  color: var(--accent-cyan);
+  border: 1px solid rgba(0, 245, 212, 0.35);
+  border-radius: 8px;
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.demo-btn:hover {
+  background-color: rgba(0, 245, 212, 0.22);
+}
+
+/* Oscilloscope Canvas */
+.oscilloscope-wrapper {
+  position: relative;
+  background-color: var(--bg-screen);
+  border: 2px solid var(--border-color);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+
+.oscilloscope-badge {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--accent-cyan);
+  background-color: rgba(6, 9, 17, 0.8);
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 245, 212, 0.25);
+  pointer-events: none;
+}
+
+#oscilloscope {
+  display: block;
+  width: 100%;
+  height: 220px;
+}
+
+/* Piano Keyboard */
+.piano-hint {
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.piano-keys {
+  position: relative;
+  display: flex;
+  height: 195px;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.piano-key {
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 12px;
+  transition: transform 0.06s ease, background-color 0.08s ease;
+}
+
+.piano-key.white {
+  flex: 1;
+  background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+  border: 1px solid #94a3b8;
+  border-radius: 0 0 10px 10px;
+  color: #1e293b;
+  z-index: 1;
+}
+
+.piano-key.white:hover {
+  background: #ffffff;
+}
+
+.piano-key.white.active {
+  background: linear-gradient(180deg, #cffafe 0%, #67e8f9 100%);
+  transform: translateY(3px);
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+.piano-key.black {
+  position: absolute;
+  top: 0;
+  width: 7%;
+  height: 118px;
+  background: linear-gradient(180deg, #1e293b 0%, #090d16 100%);
+  border: 1px solid #020617;
+  border-radius: 0 0 8px 8px;
+  color: #f8fafc;
+  z-index: 2;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
+}
+
+.piano-key.black:hover {
+  background: #334155;
+}
+
+.piano-key.black.active {
+  background: linear-gradient(180deg, #8b5cf6 0%, #5b21b6 100%);
+  transform: translateY(3px);
+}
+
+.note-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.key-bind {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  opacity: 0.65;
+  margin-top: 4px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background-color: rgba(148, 163, 184, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .control-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .piano-keys {
+    height: 160px;
+  }
+
+  .piano-key.black {
+    height: 98px;
+  }
+}
